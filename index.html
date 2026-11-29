@@ -35,18 +35,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      width: 100%;
+    html {
+      background-color: #091c15;
       min-height: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
       background-color: #091c15;
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      overscroll-behavior-y: none;
-      overflow-x: hidden;
       line-height: 1.55;
+      overflow-x: clip;
     }
 
-    /* Extended fixed festive background to prevent white bleed on mobile overscroll */
+    /* Fixed festive background — covers any mobile rubber-band overscroll without blocking touch scroll */
     .bg-backdrop {
       position: fixed;
       inset: -180px;
@@ -292,7 +296,7 @@
       width: 100%;
     }
 
-    /* Participant form — roomy breakpoints so placeholders & text never get cut off */
+    /* Participant form */
     .add-person-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -404,7 +408,7 @@
       flex: 1 1 220px;
     }
 
-    /* Forbidden rules form — spacious layout so select text is completely readable */
+    /* Forbidden rules form */
     .rule-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1767,7 +1771,6 @@
           wheelCtx.strokeStyle = "rgba(255, 224, 130, 0.45)";
           wheelCtx.stroke();
 
-          // Dynamic font sizing & pixel-measured label fitting so wheel text isn't needlessly cut off
           wheelCtx.save();
           wheelCtx.translate(cx, cy);
           wheelCtx.rotate(startAngle + arc / 2);

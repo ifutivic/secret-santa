@@ -8,11 +8,11 @@
   <style>
     :root {
       --bg-deep: #091c15;
-      --bg-card: rgba(16, 42, 32, 0.88);
+      --bg-card: rgba(16, 42, 32, 0.9);
       --bg-card-solid: #102a20;
-      --bg-input: rgba(7, 22, 16, 0.85);
-      --border-subtle: rgba(212, 175, 55, 0.24);
-      --border-strong: rgba(212, 175, 55, 0.55);
+      --bg-input: rgba(7, 22, 16, 0.88);
+      --border-subtle: rgba(212, 175, 55, 0.25);
+      --border-strong: rgba(212, 175, 55, 0.58);
       --gold: #f0c75e;
       --gold-bright: #ffe082;
       --gold-dim: #b89230;
@@ -20,7 +20,7 @@
       --red-hover: #eb4848;
       --green-accent: #2ea86f;
       --text-main: #f6f8f7;
-      --text-muted: #abc2b8;
+      --text-muted: #b5cbc1;
       --danger-bg: rgba(214, 58, 58, 0.16);
       --danger-border: rgba(235, 72, 72, 0.45);
       --radius-lg: 18px;
@@ -36,23 +36,25 @@
     }
 
     html, body {
+      width: 100%;
+      min-height: 100%;
       background-color: #091c15;
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100%;
       overscroll-behavior-y: none;
-      line-height: 1.5;
+      overflow-x: hidden;
+      line-height: 1.55;
     }
 
-    /* Extended fixed festive background to prevent any white bleed on mobile overscroll */
+    /* Extended fixed festive background to prevent white bleed on mobile overscroll */
     .bg-backdrop {
       position: fixed;
       inset: -180px;
       z-index: -2;
       background:
-        radial-gradient(circle at 20% 20%, rgba(46, 168, 111, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(214, 58, 58, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(240, 199, 94, 0.10), transparent 50%),
+        radial-gradient(circle at 18% 18%, rgba(46, 168, 111, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 14%, rgba(214, 58, 58, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 86%, rgba(240, 199, 94, 0.10), transparent 52%),
         linear-gradient(180deg, #0b241b 0%, #091c15 55%, #06130e 100%);
       pointer-events: none;
     }
@@ -67,19 +69,22 @@
     #snowCanvas { z-index: -1; opacity: 0.55; }
     #confettiCanvas { z-index: 100; }
 
+    /* Spacious responsive container */
     .app-shell {
-      max-width: 780px;
+      width: 100%;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px));
+      padding: calc(16px + env(safe-area-inset-top, 0px)) clamp(14px, 3vw, 28px) calc(48px + env(safe-area-inset-bottom, 0px));
     }
 
     header.top-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 12px 16px;
       margin-bottom: 22px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -90,50 +95,58 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
+      flex: 1 1 220px;
     }
 
     .brand-icon {
-      font-size: 1.9rem;
+      font-size: 2.1rem;
       line-height: 1;
       flex-shrink: 0;
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .brand-text h1 {
-      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-size: clamp(1.2rem, 3.5vw, 1.65rem);
       font-weight: 800;
       color: var(--gold-bright);
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .brand-text p {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      overflow-wrap: anywhere;
     }
 
     .icon-btn {
       min-width: 48px;
       min-height: 48px;
-      padding: 0 14px;
+      padding: 8px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.11);
       border-color: var(--border-strong);
     }
 
@@ -142,58 +155,68 @@
     }
 
     .card {
+      width: 100%;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: clamp(16px, 3vw, 26px);
+      margin-bottom: 20px;
       box-shadow: var(--shadow-lg);
       backdrop-filter: blur(10px);
     }
 
     .card-title {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px 12px;
+      margin-bottom: 16px;
     }
 
     .card-title h2 {
-      font-size: 1.12rem;
+      font-size: clamp(1.08rem, 2.6vw, 1.25rem);
       font-weight: 700;
       color: var(--gold);
       display: flex;
       align-items: center;
       gap: 8px;
+      overflow-wrap: anywhere;
     }
 
     .badge-count {
-      font-size: 0.8rem;
-      padding: 3px 10px;
+      font-size: 0.82rem;
+      padding: 4px 12px;
       border-radius: 999px;
       background: rgba(240, 199, 94, 0.15);
       color: var(--gold-bright);
       border: 1px solid var(--border-subtle);
       font-weight: 700;
+      white-space: nowrap;
     }
 
-    /* Form Controls — 16px font & 48px height to prevent mobile zoom */
+    /* Form Controls — 16px font & 48px height, min-width: 0 prevents grid overflow/clipping */
     input[type="text"], select {
       width: 100%;
+      min-width: 0;
       min-height: 48px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
       background: var(--bg-input);
       color: var(--text-main);
       font-size: 16px;
+      line-height: 1.35;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    select {
+      text-overflow: ellipsis;
+    }
+
     input[type="text"]::placeholder {
-      color: rgba(171, 194, 184, 0.6);
+      color: rgba(181, 203, 193, 0.65);
     }
 
     input[type="text"]:focus, select:focus {
@@ -201,19 +224,36 @@
       box-shadow: 0 0 0 3px rgba(240, 199, 94, 0.18);
     }
 
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     .btn {
       min-height: 48px;
-      padding: 10px 18px;
+      padding: 11px 20px;
       border-radius: var(--radius-md);
       border: none;
       font-size: 16px;
       font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       transition: transform 0.1s ease, filter 0.18s ease, background 0.18s ease;
+      overflow-wrap: anywhere;
     }
 
     .btn:active:not(:disabled) {
@@ -252,60 +292,62 @@
       width: 100%;
     }
 
-    /* Participant form */
+    /* Participant form — roomy breakpoints so placeholders & text never get cut off */
     .add-person-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
+      align-items: end;
     }
 
-    @media (min-width: 620px) {
+    @media (min-width: 780px) {
       .add-person-grid {
-        grid-template-columns: 1.1fr 1.3fr auto;
+        grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.45fr) auto;
       }
     }
 
     .people-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .person-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-md);
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .person-main {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 10px 14px;
     }
 
     .person-info {
       min-width: 0;
-      flex: 1;
+      flex: 1 1 200px;
     }
 
     .person-name {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.04rem;
       color: var(--text-main);
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .person-hint {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--gold-bright);
-      margin-top: 2px;
-      word-break: break-word;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
     }
 
     .person-hint.empty {
@@ -316,25 +358,27 @@
     .person-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-shrink: 0;
+      margin-left: auto;
     }
 
     .mini-btn {
-      min-height: 40px;
-      min-width: 40px;
-      padding: 6px 10px;
+      min-height: 42px;
+      min-width: 42px;
+      padding: 6px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .mini-btn:hover {
@@ -350,22 +394,28 @@
 
     .hint-editor {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
     }
 
-    /* Forbidden rules form */
+    .hint-editor input[type="text"] {
+      flex: 1 1 220px;
+    }
+
+    /* Forbidden rules form — spacious layout so select text is completely readable */
     .rule-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
+      align-items: end;
     }
 
-    @media (min-width: 660px) {
+    @media (min-width: 840px) {
       .rule-grid {
-        grid-template-columns: 1fr auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr) minmax(210px, 1.1fr) minmax(0, 1fr) auto;
       }
     }
 
@@ -377,29 +427,32 @@
 
     .rule-item {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       background: rgba(214, 58, 58, 0.1);
       border: 1px solid rgba(214, 58, 58, 0.28);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
     .rule-label {
-      word-break: break-word;
+      flex: 1 1 200px;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     /* Mode selector */
     .mode-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 680px) {
       .mode-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -407,13 +460,14 @@
 
     .mode-card {
       text-align: left;
-      padding: 16px;
+      padding: 18px;
       border-radius: var(--radius-md);
       border: 2px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.035);
       color: var(--text-main);
       cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease;
+      width: 100%;
     }
 
     .mode-card.active {
@@ -422,29 +476,33 @@
     }
 
     .mode-card-title {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--gold-bright);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 8px;
+      overflow-wrap: anywhere;
     }
 
     .mode-card p {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .alert-box {
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
       color: #ffb8b8;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
       display: none;
+      overflow-wrap: anywhere;
     }
 
     .alert-box.visible {
@@ -452,10 +510,11 @@
     }
 
     .empty-note {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       text-align: center;
-      padding: 10px 6px;
+      padding: 14px 10px;
+      overflow-wrap: anywhere;
     }
 
     .hidden {
@@ -465,20 +524,21 @@
     /* Progress bar */
     .progress-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 10px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
     }
 
     .progress-track {
-      height: 8px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .progress-fill {
@@ -490,42 +550,46 @@
     /* SECRET MODE STAGE */
     .secret-stage {
       text-align: center;
-      padding: 18px 8px;
+      padding: 20px 10px;
     }
 
     .privacy-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: rgba(214, 58, 58, 0.18);
       border: 1px solid rgba(214, 58, 58, 0.45);
       color: #ffb4b4;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .turn-name {
-      font-size: clamp(1.5rem, 6vw, 2.1rem);
+      font-size: clamp(1.55rem, 5vw, 2.25rem);
       font-weight: 800;
       color: var(--gold-bright);
-      margin-bottom: 8px;
-      word-break: break-word;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
     }
 
     .secret-sub {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 440px;
-      margin: 0 auto 22px;
+      font-size: 0.98rem;
+      max-width: 560px;
+      margin: 0 auto 24px;
+      overflow-wrap: anywhere;
     }
 
     .gift-box-wrap {
       margin: 18px auto 24px;
-      width: 132px;
-      height: 132px;
+      width: 136px;
+      height: 136px;
       border-radius: 28px;
       background: radial-gradient(circle at 35% 30%, rgba(240, 199, 94, 0.25), rgba(16, 42, 32, 0.9));
       border: 2px solid var(--border-strong);
@@ -547,12 +611,13 @@
     }
 
     .reveal-card {
-      background: linear-gradient(160deg, rgba(22, 58, 44, 0.95), rgba(10, 28, 21, 0.98));
+      background: linear-gradient(160deg, rgba(22, 58, 44, 0.96), rgba(10, 28, 21, 0.98));
       border: 2px solid var(--gold);
       border-radius: var(--radius-lg);
-      padding: 22px 16px;
-      margin: 12px auto 22px;
-      max-width: 500px;
+      padding: 24px 20px;
+      margin: 14px auto 24px;
+      max-width: 640px;
+      width: 100%;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
       animation: popReveal 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
     }
@@ -567,8 +632,8 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      column-gap: 12px;
-      row-gap: 6px;
+      column-gap: 14px;
+      row-gap: 8px;
       width: 100%;
     }
 
@@ -576,8 +641,8 @@
       text-align: right;
       font-weight: 700;
       color: var(--text-main);
-      word-break: break-word;
-      font-size: 1.02rem;
+      overflow-wrap: anywhere;
+      font-size: 1.05rem;
     }
 
     .pair-center-icon {
@@ -586,78 +651,95 @@
       justify-content: center;
       font-size: 1.35rem;
       line-height: 1;
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: rgba(240, 199, 94, 0.14);
+      background: rgba(240, 199, 94, 0.15);
       border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
 
     .pair-receiver {
       text-align: left;
       font-weight: 800;
       color: var(--gold-bright);
-      word-break: break-word;
-      font-size: 1.05rem;
+      overflow-wrap: anywhere;
+      font-size: 1.08rem;
     }
 
     .pair-hint-row {
       grid-column: 1 / -1;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: #d7ebe2;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 8px;
-      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: 10px;
+      padding: 8px 12px;
       margin-top: 2px;
-      word-break: break-word;
+      overflow-wrap: anywhere;
     }
 
     .reveal-big-target {
-      font-size: clamp(1.6rem, 6.5vw, 2.25rem);
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
       font-weight: 900;
       color: var(--gold-bright);
-      margin: 10px 0 8px;
-      word-break: break-word;
+      margin: 12px 0 10px;
+      overflow-wrap: anywhere;
     }
 
     .reveal-hint-box {
       margin-top: 12px;
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
       background: rgba(240, 199, 94, 0.12);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 0.94rem;
-      word-break: break-word;
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
     }
 
-    /* PUBLIC WHEEL MODE */
+    /* PUBLIC WHEEL MODE — Wide 2-column layout on desktop, stacked on mobile */
+    .public-main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .public-main-grid.wheel-active {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      }
+    }
+
     .wheel-layout {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
+      width: 100%;
     }
 
     .wheel-turn-banner {
       text-align: center;
+      width: 100%;
     }
 
     .wheel-turn-banner span {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       display: block;
     }
 
     .wheel-turn-banner strong {
-      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-size: clamp(1.4rem, 4.5vw, 1.9rem);
       color: var(--gold-bright);
+      overflow-wrap: anywhere;
     }
 
     .wheel-wrapper {
       position: relative;
-      width: min(100%, 340px);
+      width: min(100%, 420px);
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
@@ -673,9 +755,9 @@
       z-index: 5;
       width: 0;
       height: 0;
-      border-left: 15px solid transparent;
-      border-right: 15px solid transparent;
-      border-top: 28px solid var(--gold-bright);
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 30px solid var(--gold-bright);
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
     }
 
@@ -687,27 +769,36 @@
       display: block;
     }
 
+    .pairs-feed-panel {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
     .pairs-feed {
       display: flex;
       flex-direction: column;
       gap: 10px;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .pair-card-item {
       padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Reminder box on secret completion */
     .reminder-box {
-      margin-top: 18px;
-      padding: 16px;
+      margin: 18px auto 0;
+      max-width: 640px;
+      padding: 18px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border-subtle);
       text-align: left;
     }
@@ -716,12 +807,12 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    @media (min-width: 540px) {
+    @media (min-width: 560px) {
       .reminder-controls {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
       }
     }
 
@@ -733,17 +824,18 @@
       background: #173d2e;
       color: var(--gold-bright);
       border: 1px solid var(--gold);
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 200;
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .toast.show {
@@ -763,12 +855,12 @@
         <span class="brand-icon" aria-hidden="true">🎅</span>
         <div class="brand-text">
           <h1>Tajni Djed Božićnjak</h1>
-          <p>Izvlačenje parova za darivanje</p>
+          <p>Izvlačenje parova za božićno darivanje</p>
         </div>
       </div>
       <button type="button" id="soundToggleBtn" class="icon-btn" aria-label="Uključi ili isključi zvuk">
         <span id="soundIcon">🔊</span>
-        <span id="soundLabel">Zvuk</span>
+        <span id="soundLabel">Zvuk uključen</span>
       </button>
     </header>
 
@@ -777,25 +869,31 @@
       <!-- 1. Participants -->
       <section class="card">
         <div class="card-title">
-          <h2>👥 Sudionici i želje</h2>
+          <h2>👥 Sudionici i želje za poklon</h2>
           <span class="badge-count" id="peopleCountBadge">0 osoba</span>
         </div>
 
         <form id="addPersonForm" class="add-person-grid" autocomplete="off">
-          <input
-            type="text"
-            id="personNameInput"
-            placeholder="Ime sudionika (npr. Ana)"
-            maxlength="50"
-            required
-          />
-          <input
-            type="text"
-            id="personHintInput"
-            placeholder="Hint za poklon — opcionalno (npr. knjiga, kava...)"
-            maxlength="120"
-          />
-          <button type="submit" class="btn btn-gold">➕ Dodaj</button>
+          <div class="field-group">
+            <label class="field-label" for="personNameInput">Ime sudionika</label>
+            <input
+              type="text"
+              id="personNameInput"
+              placeholder="npr. Ana"
+              maxlength="60"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="personHintInput">Hint / želja za poklon (opcionalno)</label>
+            <input
+              type="text"
+              id="personHintInput"
+              placeholder="npr. dobra knjiga, kava, tople čarape..."
+              maxlength="140"
+            />
+          </div>
+          <button type="submit" class="btn btn-gold">➕ Dodaj osobu</button>
         </form>
 
         <div id="peopleList" class="people-list"></div>
@@ -807,17 +905,26 @@
           <h2>🚫 Zabranjene kombinacije</h2>
           <span class="badge-count" id="rulesCountBadge">0 zabrana</span>
         </div>
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
           Označi parove koji ne smiju izvući jedno drugo (npr. partneri ili prošlogodišnji parovi).
         </p>
 
         <form id="addRuleForm" class="rule-grid">
-          <select id="ruleFromSelect" aria-label="Prva osoba"></select>
-          <select id="ruleTypeSelect" aria-label="Vrsta zabrane">
-            <option value="mutual">↔ Obostrano ne smiju</option>
-            <option value="oneway">→ Ne smije darovati</option>
-          </select>
-          <select id="ruleToSelect" aria-label="Druga osoba"></select>
+          <div class="field-group">
+            <label class="field-label" for="ruleFromSelect">Prva osoba</label>
+            <select id="ruleFromSelect"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ruleTypeSelect">Vrsta zabrane</label>
+            <select id="ruleTypeSelect">
+              <option value="mutual">↔ Obostrano ne smiju</option>
+              <option value="oneway">→ Ne smije darovati</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ruleToSelect">Druga osoba</label>
+            <select id="ruleToSelect"></select>
+          </div>
           <button type="submit" class="btn btn-outline">Dodaj zabranu</button>
         </form>
 
@@ -833,7 +940,7 @@
         <div class="mode-grid">
           <button type="button" class="mode-card active" id="modeSecretBtn">
             <div class="mode-card-title">🤫 Tajni način</div>
-            <p>Mobitel ili laptop ide iz ruke u ruku. Bez kola sreće kako nitko ne bi mogao zaključiti tko je već izvučen.</p>
+            <p>Uređaj ide iz ruke u ruku. Bez kola sreće kako nitko ne bi mogao zaključiti tko je već izvučen.</p>
           </button>
           <button type="button" class="mode-card" id="modePublicBtn">
             <div class="mode-card-title">🎡 Javni način (Kolo sreće)</div>
@@ -862,12 +969,12 @@
       <!-- Stage A: Handoff -->
       <div id="secretHandoffStage" class="secret-stage">
         <div class="privacy-pill">👀 Ostali, maknite pogled s ekrana!</div>
-        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 4px;">Na redu je:</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 4px;">Na redu je:</p>
         <div class="turn-name" id="secretCurrentGiverName">—</div>
         <p class="secret-sub">
           Preuzmi uređaj u svoje ruke. Kad nitko drugi ne gleda u ekran, otvori svoj tajni zadatak.
         </p>
-        <button type="button" id="secretReadyBtn" class="btn btn-gold btn-full" style="max-width: 380px;">
+        <button type="button" id="secretReadyBtn" class="btn btn-gold btn-full" style="max-width: 440px;">
           🔒 Ja sam ta osoba — otvori poklon
         </button>
       </div>
@@ -881,7 +988,7 @@
 
       <!-- Stage C: Reveal -->
       <div id="secretRevealStage" class="secret-stage hidden">
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Kupuješ poklon za osobu:</p>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Kupuješ poklon za osobu:</p>
         <div class="reveal-card">
           <div class="pair-row-grid" style="margin-bottom: 8px;">
             <div class="pair-giver" id="secretPairGiver">—</div>
@@ -891,8 +998,8 @@
           <div class="reveal-big-target" id="secretBigTarget">—</div>
           <div id="secretTargetHintBox" class="reveal-hint-box hidden"></div>
         </div>
-        <p class="secret-sub">Zapamti ime (i želju za poklon), pa zaključaj ekran prije predaje uređaja dalje.</p>
-        <button type="button" id="secretNextPersonBtn" class="btn btn-red btn-full" style="max-width: 380px;">
+        <p class="secret-sub">Zapamti ime (i želju za poklon), pa sakrij ekran prije predaje uređaja dalje.</p>
+        <button type="button" id="secretNextPersonBtn" class="btn btn-red btn-full" style="max-width: 440px;">
           ✅ Zapamćeno — sakrij i dalje
         </button>
       </div>
@@ -900,7 +1007,7 @@
       <!-- Stage D: All Done -->
       <div id="secretDoneStage" class="secret-stage hidden">
         <div style="font-size: 3.2rem; margin-bottom: 8px;">🎄</div>
-        <h2 style="color: var(--gold-bright); font-size: 1.5rem; margin-bottom: 8px;">
+        <h2 style="color: var(--gold-bright); font-size: 1.55rem; margin-bottom: 8px;">
           Svi parovi su uspješno podijeljeni!
         </h2>
         <p class="secret-sub">
@@ -911,7 +1018,7 @@
           <strong style="color: var(--gold); display: block; margin-bottom: 4px;">
             🤔 Zaboravio/la sam koga imam
           </strong>
-          <span style="font-size: 0.85rem; color: var(--text-muted);">
+          <span style="font-size: 0.88rem; color: var(--text-muted);">
             Odaberi svoje ime dok nitko drugi ne gleda u ekran:
           </span>
           <div class="reminder-controls">
@@ -921,7 +1028,7 @@
           <div id="reminderResultBox" class="reveal-hint-box hidden" style="margin-top: 12px;"></div>
         </div>
 
-        <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="margin: 22px auto 0; max-width: 640px;">
           <button type="button" id="secretNewDrawBtn" class="btn btn-outline btn-full">
             🔄 Novo izvlačenje (zadrži sudionike i pravila)
           </button>
@@ -939,49 +1046,51 @@
         <div class="progress-fill" id="publicProgressFill" style="width: 0%;"></div>
       </div>
 
-      <div id="publicActiveWheelArea" class="wheel-layout">
-        <div class="wheel-turn-banner">
-          <span>Sada kolo vrti:</span>
-          <strong id="publicCurrentGiverName">—</strong>
-        </div>
-
-        <div class="wheel-wrapper">
-          <div class="wheel-pointer" aria-hidden="true"></div>
-          <canvas id="wheelCanvas" width="600" height="600"></canvas>
-        </div>
-
-        <div id="publicRoundResultCard" class="reveal-card hidden" style="width: 100%; text-align: center; margin: 4px 0;">
-          <div class="pair-row-grid">
-            <div class="pair-giver" id="publicJustGiver">—</div>
-            <div class="pair-center-icon" aria-hidden="true">🎁</div>
-            <div class="pair-receiver" id="publicJustReceiver">—</div>
-            <div class="pair-hint-row hidden" id="publicJustHint"></div>
-          </div>
-        </div>
-
-        <button type="button" id="spinWheelBtn" class="btn btn-gold btn-full" style="max-width: 360px;">
-          🎡 Zavrti kolo sreće!
-        </button>
-        <button type="button" id="nextWheelTurnBtn" class="btn btn-red btn-full hidden" style="max-width: 360px;">
-          ➡️ Sljedeća osoba
-        </button>
-      </div>
-
       <!-- Public Summary Header when finished -->
-      <div id="publicFinishedBanner" class="secret-stage hidden" style="padding-bottom: 8px;">
+      <div id="publicFinishedBanner" class="secret-stage hidden" style="padding-bottom: 14px;">
         <div style="font-size: 2.8rem; margin-bottom: 6px;">🎉</div>
         <h2 style="color: var(--gold-bright); margin-bottom: 6px;">Svi parovi su izvučeni!</h2>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 16px 0 6px;">
           <button type="button" id="copyPairsBtn" class="btn btn-gold">📋 Kopiraj popis parova</button>
           <button type="button" id="publicNewDrawBtn" class="btn btn-outline">🔄 Vrati se na postavke</button>
         </div>
       </div>
 
-      <div style="margin-top: 20px;">
-        <h3 style="font-size: 0.96rem; color: var(--gold); margin-bottom: 10px;">
-          📜 Izvučeni parovi (<span id="drawnCountLabel">0</span>)
-        </h3>
-        <div id="publicPairsFeed" class="pairs-feed"></div>
+      <div id="publicMainGrid" class="public-main-grid wheel-active">
+        <div id="publicActiveWheelArea" class="wheel-layout">
+          <div class="wheel-turn-banner">
+            <span>Sada kolo vrti:</span>
+            <strong id="publicCurrentGiverName">—</strong>
+          </div>
+
+          <div class="wheel-wrapper">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="700" height="700"></canvas>
+          </div>
+
+          <div id="publicRoundResultCard" class="reveal-card hidden" style="margin: 4px 0;">
+            <div class="pair-row-grid">
+              <div class="pair-giver" id="publicJustGiver">—</div>
+              <div class="pair-center-icon" aria-hidden="true">🎁</div>
+              <div class="pair-receiver" id="publicJustReceiver">—</div>
+              <div class="pair-hint-row hidden" id="publicJustHint"></div>
+            </div>
+          </div>
+
+          <button type="button" id="spinWheelBtn" class="btn btn-gold btn-full" style="max-width: 400px;">
+            🎡 Zavrti kolo sreće!
+          </button>
+          <button type="button" id="nextWheelTurnBtn" class="btn btn-red btn-full hidden" style="max-width: 400px;">
+            ➡️ Sljedeća osoba
+          </button>
+        </div>
+
+        <div class="pairs-feed-panel">
+          <h3 style="font-size: 1rem; color: var(--gold); margin-bottom: 6px;">
+            📜 Izvučeni parovi (<span id="drawnCountLabel">0</span>)
+          </h3>
+          <div id="publicPairsFeed" class="pairs-feed"></div>
+        </div>
       </div>
     </section>
   </div>
@@ -1112,7 +1221,6 @@
         const n = peopleList.length;
         if (n < 2) return null;
 
-        // Order givers by most constrained first for fast exact search
         const givers = shuffle(peopleList).map((p) => {
           const allowed = shuffle(peopleList).filter((cand) => !isForbidden(p.id, cand.id));
           return { giver: p, allowed };
@@ -1140,7 +1248,6 @@
 
         if (!backtrack(0)) return null;
 
-        // Present turns in random giver order
         return shuffle(peopleList).map((giver) => ({
           giver,
           receiver: resultMap.get(giver.id)
@@ -1196,8 +1303,8 @@
 
             const editorHtml = isEditing ? `
               <div class="hint-editor">
-                <input type="text" id="editHintInput_${p.id}" value="${escapeHtml(p.hint)}" placeholder="Upiši želju ili hint za poklon..." maxlength="120" />
-                <button type="button" class="mini-btn" data-action="save-hint" data-id="${p.id}">Spremi</button>
+                <input type="text" id="editHintInput_${p.id}" value="${escapeHtml(p.hint)}" placeholder="Upiši želju ili hint za poklon..." maxlength="140" />
+                <button type="button" class="mini-btn" data-action="save-hint" data-id="${p.id}">💾 Spremi</button>
               </div>
             ` : "";
 
@@ -1237,7 +1344,7 @@
         const prevTo = ruleToSelect.value;
 
         if (participants.length < 2) {
-          const placeholder = '<option value="">Potrebne barem 2 osobe</option>';
+          const placeholder = '<option value="">Potrebne su barem 2 osobe</option>';
           ruleFromSelect.innerHTML = placeholder;
           ruleToSelect.innerHTML = placeholder;
           ruleFromSelect.disabled = true;
@@ -1264,7 +1371,7 @@
       }
 
       function renderRules() {
-        rulesCountBadge.textContent = rules.length + (rules.length === 1 ? " zabrana" : " zabrana");
+        rulesCountBadge.textContent = rules.length + " zabrana";
 
         if (rules.length === 0) {
           rulesListEl.innerHTML = '<div class="empty-note">Nema zabranjenih kombinacija — svatko može izvući svakoga (osim samog sebe).</div>';
@@ -1281,7 +1388,7 @@
             <div class="rule-item">
               <div class="rule-label">
                 <strong>${escapeHtml(p1.name)}</strong> ${arrow} <strong>${escapeHtml(p2.name)}</strong>
-                <span style="color: var(--text-muted); font-size: 0.82rem;">(${desc})</span>
+                <span style="color: var(--text-muted); font-size: 0.84rem;">(${desc})</span>
               </div>
               <button type="button" class="mini-btn danger" data-action="delete-rule" data-id="${r.id}" aria-label="Obriši zabranu">✕</button>
             </div>
@@ -1293,7 +1400,7 @@
       soundToggleBtn.addEventListener("click", () => {
         soundEnabled = !soundEnabled;
         soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
-        soundLabel.textContent = soundEnabled ? "Zvuk" : "Bez zvuka";
+        soundLabel.textContent = soundEnabled ? "Zvuk uključen" : "Zvuk isključen";
         if (soundEnabled) playTick(740, 0.05, 0.08);
       });
 
@@ -1564,6 +1671,7 @@
       // ==========================================
       const wheelCanvas = document.getElementById("wheelCanvas");
       const wheelCtx = wheelCanvas.getContext("2d");
+      const publicMainGrid = document.getElementById("publicMainGrid");
       const publicStepText = document.getElementById("publicStepText");
       const publicProgressFill = document.getElementById("publicProgressFill");
       const publicActiveWheelArea = document.getElementById("publicActiveWheelArea");
@@ -1589,6 +1697,7 @@
         publicPairsFeed.innerHTML = '<div class="empty-note">Još nijedan par nije izvučen. Zavrti kolo za prvi par!</div>';
         drawnCountLabel.textContent = "0";
         publicActiveWheelArea.classList.remove("hidden");
+        publicMainGrid.classList.add("wheel-active");
         publicFinishedBanner.classList.add("hidden");
         preparePublicRound();
       }
@@ -1606,7 +1715,6 @@
         spinWheelBtn.disabled = false;
         nextWheelTurnBtn.classList.add("hidden");
 
-        // Remaining receivers not yet drawn in previous rounds (excluding self if others exist)
         const alreadyDrawnIds = new Set(assignments.slice(0, currentIndex).map((a) => a.receiver.id));
         let pool = participants.filter((p) => !alreadyDrawnIds.has(p.id) && p.id !== currentPair.giver.id);
         if (!pool.some((p) => p.id === currentPair.receiver.id)) {
@@ -1614,13 +1722,22 @@
         }
         wheelCandidates = shuffle(pool);
         wheelAngle = 0;
-        drawWheel();
+        requestAnimationFrame(drawWheel);
+      }
+
+      function fitWheelLabel(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return text;
+        let trimmed = text;
+        while (trimmed.length > 2 && ctx.measureText(trimmed + "…").width > maxWidth) {
+          trimmed = trimmed.slice(0, -1);
+        }
+        return trimmed + "…";
       }
 
       function drawWheel() {
         const dpr = window.devicePixelRatio || 1;
         const rect = wheelCanvas.getBoundingClientRect();
-        const size = Math.max(260, Math.floor(rect.width || 320));
+        const size = Math.max(260, Math.floor(rect.width || 360));
         wheelCanvas.width = size * dpr;
         wheelCanvas.height = size * dpr;
         wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1628,10 +1745,13 @@
         const cx = size / 2;
         const cy = size / 2;
         const radius = size / 2 - 8;
+        const hubRadius = 26;
         const count = wheelCandidates.length;
         const arc = (Math.PI * 2) / count;
 
         wheelCtx.clearRect(0, 0, size, size);
+
+        const maxLabelWidth = Math.max(60, radius - hubRadius - 26);
 
         for (let i = 0; i < count; i++) {
           const startAngle = wheelAngle + i * arc;
@@ -1647,17 +1767,24 @@
           wheelCtx.strokeStyle = "rgba(255, 224, 130, 0.45)";
           wheelCtx.stroke();
 
-          // Label
+          // Dynamic font sizing & pixel-measured label fitting so wheel text isn't needlessly cut off
           wheelCtx.save();
           wheelCtx.translate(cx, cy);
           wheelCtx.rotate(startAngle + arc / 2);
           wheelCtx.textAlign = "right";
+          wheelCtx.textBaseline = "middle";
           wheelCtx.fillStyle = "#ffffff";
-          const fontSize = count > 10 ? 12 : count > 6 ? 14 : 16;
+
+          let fontSize = count > 14 ? 11 : count > 10 ? 13 : count > 6 ? 15 : 17;
           wheelCtx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
           const rawName = wheelCandidates[i].name;
-          const label = rawName.length > 15 ? rawName.slice(0, 14) + "…" : rawName;
-          wheelCtx.fillText(label, radius - 18, 5);
+          if (wheelCtx.measureText(rawName).width > maxLabelWidth && fontSize > 11) {
+            fontSize = Math.max(11, fontSize - 2);
+            wheelCtx.font = `700 ${fontSize}px system-ui, -apple-system, sans-serif`;
+          }
+
+          const label = fitWheelLabel(wheelCtx, rawName, maxLabelWidth);
+          wheelCtx.fillText(label, radius - 16, 0);
           wheelCtx.restore();
 
           // Rim peg
@@ -1671,14 +1798,14 @@
 
         // Center hub
         wheelCtx.beginPath();
-        wheelCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+        wheelCtx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
         wheelCtx.fillStyle = "#091c15";
         wheelCtx.fill();
         wheelCtx.lineWidth = 3;
         wheelCtx.strokeStyle = "#f0c75e";
         wheelCtx.stroke();
 
-        wheelCtx.font = "18px system-ui, sans-serif";
+        wheelCtx.font = "19px system-ui, sans-serif";
         wheelCtx.textAlign = "center";
         wheelCtx.textBaseline = "middle";
         wheelCtx.fillText("🎅", cx, cy + 1);
@@ -1700,7 +1827,6 @@
         const count = wheelCandidates.length;
         const arc = (Math.PI * 2) / count;
 
-        // Pointer is at top (-PI / 2). Land safely inside target slice with slight natural offset
         const jitter = (Math.random() - 0.5) * arc * 0.55;
         const desiredFinalMod = -Math.PI / 2 - (targetIdx * arc + arc / 2) + jitter;
         const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
@@ -1716,7 +1842,6 @@
         function animateWheel(now) {
           const elapsed = now - startTime;
           const t = Math.min(1, elapsed / duration);
-          // Smooth quartic ease-out
           const eased = 1 - Math.pow(1 - t, 4);
 
           wheelAngle = startAngle + totalRotation * eased;
@@ -1794,6 +1919,7 @@
           publicStepText.textContent = `Završeno (${assignments.length}/${assignments.length})`;
           publicProgressFill.style.width = "100%";
           publicActiveWheelArea.classList.add("hidden");
+          publicMainGrid.classList.remove("wheel-active");
           publicFinishedBanner.classList.remove("hidden");
         }
       });

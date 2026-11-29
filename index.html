@@ -820,6 +820,31 @@
       }
     }
 
+    .kbd-tip {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .kbd-tip kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .kbd-tip {
+        display: none;
+      }
+    }
+
     .toast {
       position: fixed;
       bottom: calc(20px + env(safe-area-inset-bottom, 0px));
@@ -981,6 +1006,7 @@
         <button type="button" id="secretReadyBtn" class="btn btn-gold btn-full" style="max-width: 440px;">
           🔒 Ja sam ta osoba — otvori poklon
         </button>
+        <p class="kbd-tip">Ili pritisni <kbd>Enter ↵</kbd> za otvaranje</p>
       </div>
 
       <!-- Stage B: Drumroll / Opening -->
@@ -1006,6 +1032,7 @@
         <button type="button" id="secretNextPersonBtn" class="btn btn-red btn-full" style="max-width: 440px;">
           ✅ Zapamćeno — sakrij i dalje
         </button>
+        <p class="kbd-tip">Ili pritisni <kbd>Enter ↵</kbd> za skrivanje i prijelaz dalje</p>
       </div>
 
       <!-- Stage D: All Done -->
@@ -1087,6 +1114,7 @@
           <button type="button" id="nextWheelTurnBtn" class="btn btn-red btn-full hidden" style="max-width: 400px;">
             ➡️ Sljedeća osoba
           </button>
+          <p class="kbd-tip">Možeš koristiti i tipku <kbd>Enter ↵</kbd></p>
         </div>
 
         <div class="pairs-feed-panel">
@@ -1120,6 +1148,8 @@
       let wheelCandidates = [];
       let wheelAngle = 0;
       let isSpinning = false;
+      let isOpeningSecret = false;
+      let secretOpenTimer = null;
       let reminderTimer = null;
 
       // Audio Context (lazy initialized on user gesture)
@@ -1626,11 +1656,14 @@
       }
 
       secretReadyBtn.addEventListener("click", () => {
+        if (isOpeningSecret) return;
+        isOpeningSecret = true;
         secretHandoffStage.classList.add("hidden");
         secretOpeningStage.classList.remove("hidden");
         playDrumroll(1450);
 
-        setTimeout(() => {
+        secretOpenTimer = setTimeout(() => {
+          isOpeningSecret = false;
           const pair = assignments[currentIndex];
           secretOpeningStage.classList.add("hidden");
           secretRevealStage.classList.remove("hidden");
@@ -1694,6 +1727,8 @@
 
       function returnToSetup() {
         if (isSpinning) return;
+        clearTimeout(secretOpenTimer);
+        isOpeningSecret = false;
         clearTimeout(reminderTimer);
         secretView.classList.add("hidden");
         publicView.classList.add("hidden");
@@ -2068,6 +2103,60 @@
 
         requestAnimationFrame(tickParticles);
       }
+
+      // Global Enter shortcut for opening/advancing participants during the draw
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.repeat) return;
+        if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+
+        const active = document.activeElement;
+        const tag = active ? active.tagName : "";
+
+        // Let text inputs & textareas handle Enter normally (e.g. setup forms)
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        // Secret mode active
+        if (!secretView.classList.contains("hidden")) {
+          if (active === reminderPersonSelect && !secretDoneStage.classList.contains("hidden")) {
+            e.preventDefault();
+            reminderShowBtn.click();
+            return;
+          }
+          if (tag === "SELECT") return;
+
+          // Do not hijack Enter if user explicitly focused another button (like Prekini or Zvuk)
+          if (tag === "BUTTON" && active !== secretReadyBtn && active !== secretNextPersonBtn) {
+            return;
+          }
+
+          if (!secretHandoffStage.classList.contains("hidden") && !isOpeningSecret) {
+            e.preventDefault();
+            secretReadyBtn.click();
+          } else if (!secretRevealStage.classList.contains("hidden")) {
+            e.preventDefault();
+            secretNextPersonBtn.click();
+          }
+          return;
+        }
+
+        // Public wheel mode active
+        if (!publicView.classList.contains("hidden")) {
+          if (tag === "SELECT") return;
+          if (tag === "BUTTON" && active !== spinWheelBtn && active !== nextWheelTurnBtn) {
+            return;
+          }
+
+          if (!publicActiveWheelArea.classList.contains("hidden") && !isSpinning) {
+            if (!spinWheelBtn.classList.contains("hidden") && !spinWheelBtn.disabled) {
+              e.preventDefault();
+              spinWheelBtn.click();
+            } else if (!nextWheelTurnBtn.classList.contains("hidden")) {
+              e.preventDefault();
+              nextWheelTurnBtn.click();
+            }
+          }
+        }
+      });
 
       window.addEventListener("resize", resizeCanvases);
 

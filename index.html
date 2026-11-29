@@ -1302,13 +1302,24 @@
           peopleListEl.innerHTML = participants.map((p) => {
             const isEditing = editingHintId === p.id;
             const hintHtml = p.hint
-              ? `<div class="person-hint">🎁 Hint: ${escapeHtml(p.hint)}</div>`
+              ? `<div class="person-hint">🔒 Hint je spremljen (skriven)</div>`
               : `<div class="person-hint empty">Nema unesenog hinta za poklon</div>`;
+
+            const editBtnLabel = p.hint ? "✏️ Promijeni hint" : "➕ Dodaj hint";
+            const placeholderTxt = p.hint
+              ? "Upiši novi hint koji će zamijeniti postojeći..."
+              : "Upiši želju ili hint za poklon...";
+
+            const clearBtnHtml = p.hint
+              ? `<button type="button" class="mini-btn danger" data-action="clear-hint" data-id="${p.id}" title="Ukloni spremljeni hint">🗑️ Obriši hint</button>`
+              : "";
 
             const editorHtml = isEditing ? `
               <div class="hint-editor">
-                <input type="text" id="editHintInput_${p.id}" value="${escapeHtml(p.hint)}" placeholder="Upiši želju ili hint za poklon..." maxlength="140" />
+                <input type="text" id="editHintInput_${p.id}" value="" placeholder="${placeholderTxt}" maxlength="140" autocomplete="off" />
                 <button type="button" class="mini-btn" data-action="save-hint" data-id="${p.id}">💾 Spremi</button>
+                ${clearBtnHtml}
+                <button type="button" class="mini-btn" data-action="cancel-hint" data-id="${p.id}" aria-label="Odustani">✕</button>
               </div>
             ` : "";
 
@@ -1320,8 +1331,8 @@
                     ${hintHtml}
                   </div>
                   <div class="person-actions">
-                    <button type="button" class="mini-btn" data-action="edit-hint" data-id="${p.id}" title="Uredi hint za poklon">
-                      ✏️ Hint
+                    <button type="button" class="mini-btn" data-action="edit-hint" data-id="${p.id}" title="Dodaj ili promijeni hint za poklon">
+                      ${editBtnLabel}
                     </button>
                     <button type="button" class="mini-btn danger" data-action="delete-person" data-id="${p.id}" aria-label="Ukloni ${escapeHtml(p.name)}">
                       🗑️
@@ -1442,15 +1453,30 @@
         } else if (action === "edit-hint") {
           editingHintId = editingHintId === id ? null : id;
           renderPeople();
+        } else if (action === "cancel-hint") {
+          editingHintId = null;
+          renderPeople();
+        } else if (action === "clear-hint") {
+          const p = participants.find((item) => item.id === id);
+          if (p) p.hint = "";
+          editingHintId = null;
+          renderPeople();
+          showToast("Hint za poklon je obrisan.");
         } else if (action === "save-hint") {
           const inp = document.getElementById("editHintInput_" + id);
           const p = participants.find((item) => item.id === id);
           if (p && inp) {
-            p.hint = inp.value.trim();
+            const val = inp.value.trim();
+            if (!val && p.hint) {
+              showToast("Upiši novi hint ili klikni 'Obriši hint'.");
+              inp.focus();
+              return;
+            }
+            p.hint = val;
           }
           editingHintId = null;
           renderPeople();
-          showToast("Hint za poklon je spremljen!");
+          showToast(p && p.hint ? "Hint je spremljen i skriven!" : "Spremljeno bez hinta.");
         }
       });
 
@@ -1459,10 +1485,20 @@
           e.preventDefault();
           const id = e.target.id.replace("editHintInput_", "");
           const p = participants.find((item) => item.id === id);
-          if (p) p.hint = e.target.value.trim();
+          const val = e.target.value.trim();
+          if (p) {
+            if (!val && p.hint) {
+              showToast("Upiši novi hint ili klikni 'Obriši hint'.");
+              return;
+            }
+            p.hint = val;
+          }
           editingHintId = null;
           renderPeople();
-          showToast("Hint za poklon je spremljen!");
+          showToast(p && p.hint ? "Hint je spremljen i skriven!" : "Spremljeno bez hinta.");
+        } else if (e.key === "Escape" && editingHintId) {
+          editingHintId = null;
+          renderPeople();
         }
       });
 
